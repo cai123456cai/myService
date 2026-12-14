@@ -6,6 +6,8 @@ import { UserModule } from './user/user.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PostModule } from './post/post.module.js';
 import { ConfigModule } from "@nestjs/config";
+import { ModelsModule } from './models/models.module.js';
+import { PromptsModule } from './prompts/prompts.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -25,6 +27,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    ModelsModule,
+    PromptsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
